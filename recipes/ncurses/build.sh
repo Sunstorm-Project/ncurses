@@ -1,7 +1,7 @@
 PKG_CODE="SSTncurs"
 VERSION="6.6"
 URL="https://ftpmirror.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
-SHA256=""
+SHA256="355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11"
 
 build_ncurses() {
     banner "Building: ncurses ${VERSION}"
@@ -9,6 +9,7 @@ build_ncurses() {
     rm -rf "$dest" "${WORK}/ncurses-${VERSION}"
 
     download "${URL}" "${SOURCES}/ncurses-${VERSION}.tar.gz"
+    verify_sha256 "${SOURCES}/ncurses-${VERSION}.tar.gz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/ncurses-${VERSION}.tar.gz"
 
     std_cross_build ncurses "${WORK}/ncurses-${VERSION}" "$dest" \
